@@ -155,3 +155,24 @@ html[data-theme]{--dk-trail-alpha:.94}
  #home .ed-roles span{padding:0}
  #home .hero-actions .button.ed-collaborate{padding-inline:14px;min-width:0;gap:12px;width:auto}
 }
+
+/* Karan Kumar | in-place feedback for portfolio and LinkedIn links */
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+  #home .hero-actions .ed-collaborate > span,
+  .footer-links a[href*="linkedin.com"] svg,
+  #contact a[href*="linkedin.com"] .vf-route-arrow,
+  .site-header .wordmark .ed-wordmark-note {
+    transition:translate .18s ease,scale .18s ease;
+  }
+  #home .hero-actions .ed-collaborate:is(:hover,:focus-visible) > span,
+  .footer-links a[href*="linkedin.com"]:is(:hover,:focus-visible) svg {
+    translate:3px -2px;
+    scale:1.06;
+  }
+  #contact a[href*="linkedin.com"]:is(:hover,:focus-visible) .vf-route-arrow {
+    transform:none;
+    translate:3px -3px;
+    scale:1.05;
+  }
+  .site-header .wordmark:is(:hover,:focus-visible) .ed-wordmark-note {translate:2px 0}
+}
