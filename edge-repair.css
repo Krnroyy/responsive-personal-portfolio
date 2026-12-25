@@ -30,7 +30,7 @@ html[data-theme=light] .signal-board .edge-leads{--lead-top:#899db9;--lead-side:
 .signal-board .signal-route{fill:none;stroke:var(--dk-edge);stroke-width:1.15;opacity:.55;stroke-linejoin:round;stroke-linecap:round}
 .signal-board .signal-high{fill:none;stroke:#86b8ff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:butt;opacity:.82}
 .signal-board .signal-output{stroke:#f2aa91}
-html[data-theme=light] .signal-board .signal-high{stroke:#285eac}html[data-theme=light] .signal-board .signal-output{stroke:#9f4934}
+html[data-theme=light] .signal-board .signal-high{stroke:#494889}html[data-theme=light] .signal-board .signal-output{stroke:#9f4934}
 .signal-board .signal-front{fill:#e4f1ff;stroke:#79aaf0;stroke-width:.7}
 .signal-board .signal-front.signal-output{fill:#ffddcf;stroke:#d59178}
 .signal-board .signal-pad{fill:var(--dk-edge);opacity:.75}

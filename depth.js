@@ -38,11 +38,12 @@
   if (!art || !sculpture || !assembly || !canvas || !button) return;
   const ctx = canvas.getContext('2d');
   let running = !reduce.matches, visible = true, frame = 0, last = 0, time = 0;
-  let width = 0, height = 0, blue = '', coral = '', opacity = .5;
+  let width = 0, height = 0, blue = '', lavender = '', coral = '', opacity = .5;
   let pointerX = 0, pointerY = 0, drag = null, turn = 0, pitch = 0;
   function palette() {
     const css = getComputedStyle(document.documentElement);
     blue = css.getPropertyValue('--dk-blue-rgb').trim();
+    lavender = css.getPropertyValue('--dk-lavender-rgb').trim();
     coral = css.getPropertyValue('--dk-coral-rgb').trim();
     opacity = +css.getPropertyValue('--dk-trail-alpha') || .5;
     draw();
@@ -64,7 +65,7 @@
       const spread=(i-15.5)*7;
       const pulse=.55+.45*Math.sin(time*.55+i*.38);
       const gradient=ctx.createLinearGradient(width*.1,height,width*.9,0);
-      const rgb=i%4===0?coral:blue;
+      const rgb=i%5===0?coral:i%3===0?lavender:blue;
       gradient.addColorStop(0,`rgba(${rgb},0)`);
       gradient.addColorStop(.4,`rgba(${rgb},${opacity*pulse*.72})`);
       gradient.addColorStop(.62,`rgba(${rgb},${opacity*pulse})`);
@@ -106,6 +107,7 @@
   function tick(now) {
     frame=0;
     if (!running || !visible || document.hidden) { last=0; return; }
+    if(last&&now-last<32){frame=requestAnimationFrame(tick);return;}
     if (last) time+=Math.min((now-last)/1000,.05);
     last=now;draw();frame=requestAnimationFrame(tick);
   }

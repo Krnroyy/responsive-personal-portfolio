@@ -4,38 +4,6 @@
   const $$ = selector => [...document.querySelectorAll(selector)];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Theme is stored only on this device; storage being unavailable is harmless.
-  const themeButton = $('#theme-toggle');
-  function syncThemeLabel() {
-    const dark = document.documentElement.dataset.theme === 'dark';
-    $('#theme-label').textContent = dark ? 'Light' : 'Dark';
-    themeButton.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#121419' : '#f4f5f8';
-  }
-  themeButton.hidden = false;
-  syncThemeLabel();
-  themeButton.addEventListener('click', () => {
-    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem('portfolio-theme', theme); } catch (_) {}
-    syncThemeLabel();
-  });
-
-  const menuButton = $('#menu-toggle');
-  const nav = $('#main-nav');
-  menuButton.hidden = false;
-  function closeMenu() { nav.classList.remove('nav-open'); menuButton.setAttribute('aria-expanded', 'false'); }
-  menuButton.addEventListener('click', () => {
-    const open = nav.classList.toggle('nav-open');
-    menuButton.setAttribute('aria-expanded', String(open));
-  });
-  nav.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
-  document.addEventListener('click', event => { if (!event.target.closest('.site-header')) closeMenu(); });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && nav.classList.contains('nav-open')) { closeMenu(); menuButton.focus(); }
-  });
-  matchMedia('(min-width: 761px)').addEventListener('change', closeMenu);
-
   // An always-valid source presents a deterministic byte stream. READY controls acceptance.
   const model = window.PortfolioHandshake;
   let state = model.create();
@@ -60,6 +28,11 @@
   });
   $('#clock-step').addEventListener('click', () => {
     const result = model.step(state);
+    const beat=document.createElement('span');
+    beat.textContent='#'+(state.edges+1)+' · '+hex(state.byte)+(result.transferred?' → accepted':' ‖ held');
+    beat.className=result.transferred?'sent':'held';
+    $('#beats').prepend(beat);
+    if($('#beats').children.length>3)$('#beats').lastElementChild.remove();
     state = result.state;
     renderDemo(result.transferred ? `Edge ${state.edges}: accepted ${hex(result.acceptedByte)}. Now presenting ${hex(state.byte)}.` : `Edge ${state.edges}: no transfer. ${hex(state.byte)} is still held.`);
     clearTimeout(flashTimer);
@@ -71,7 +44,7 @@
   });
   $('#demo-reset').addEventListener('click', () => {
     clearTimeout(flashTimer); demo.classList.remove('edge-flash', 'transfer-flash');
-    state = model.create(); renderDemo('Illustration reset. READY is low; the first beat is 0xA1.');
+    $('#beats').replaceChildren(); state = model.create(); renderDemo('Illustration reset. READY is low; the first beat is 0xA1.');
   });
 
   const projects = $$('.project[data-category]');
@@ -81,7 +54,7 @@
     const filter = button.dataset.filter;
     filters.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
     projects.forEach(project => {
-      project.hidden = filter !== 'all' && project.dataset.category !== filter;
+      project.hidden = filter !== 'all' && !project.dataset.category.split(' ').includes(filter);
       if (!project.hidden) project.classList.add('revealed');
     });
     const shown = projects.filter(project => !project.hidden).length;

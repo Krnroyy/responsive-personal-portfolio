@@ -110,12 +110,12 @@
   $('sample').addEventListener('click', () => {
     const sampleEpoch = epoch;
     const canvas = document.createElement('canvas'); canvas.width = 480; canvas.height = 280;
-    const c = canvas.getContext('2d'); c.fillStyle = '#102c36'; c.fillRect(0, 0, 480, 280);
-    c.strokeStyle = '#6bcbb4'; c.lineWidth = 2;
+    const c = canvas.getContext('2d'); c.fillStyle = '#191d24'; c.fillRect(0, 0, 480, 280);
+    c.strokeStyle = '#ffa77a'; c.lineWidth = 2;
     for (let x = 20; x < 480; x += 30) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 280); c.stroke(); }
-    c.fillStyle = '#102c36'; c.fillRect(58, 68, 364, 144);
-    c.fillStyle = '#e3f6a2'; c.font = 'bold 44px sans-serif'; c.fillText('IMAGE → AES', 80, 135);
-    c.fillStyle = '#d1e4e7'; c.font = '18px sans-serif'; c.fillText('Encrypt. Authenticate. Recover.', 81, 174);
+    c.fillStyle = '#191d24'; c.fillRect(58, 68, 364, 144);
+    c.fillStyle = '#c0cbda'; c.font = 'bold 44px sans-serif'; c.fillText('IMAGE → AES', 80, 135);
+    c.fillStyle = '#dfdfdf'; c.font = '18px sans-serif'; c.fillText('Encrypt. Authenticate. Recover.', 81, 174);
     canvas.toBlob(blob => { if (blob && sampleEpoch === epoch) load(blob, 'Built-in sample.png'); }, 'image/png');
   });
   ['encrypt', 'decrypt', 'tamper'].forEach(kind => $(kind).addEventListener('click', () => operate(kind)));

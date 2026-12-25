@@ -3,7 +3,7 @@
 .sx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line);overflow:hidden}
 .sx-tabs button{min-width:0;width:100%;border:0;border-right:1px solid var(--line);background:transparent;color:var(--muted);padding:15px 18px;font:10px/1.5 var(--mono);text-align:left;overflow-wrap:anywhere;cursor:pointer}
 .sx-tabs button:last-child{border-right:0}
-.sx-tabs button[aria-pressed=true]{background:#102c36;color:var(--accent)}
+.sx-tabs button[aria-pressed=true]{background:#161616;color:var(--accent)}
 .sx-tabs button:focus-visible,.sx-control:focus-visible,.sx-axi-controls input:focus-visible{outline:3px solid var(--teal);outline-offset:3px;position:relative;z-index:1}
 .sx-content{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.7fr);gap:35px;padding:30px}
 .sx-kicker,.sx-info-label{display:block;font:10px/1.6 var(--mono);letter-spacing:1px;color:var(--teal);margin:0 0 9px}
@@ -44,11 +44,11 @@
 .sx-svg-wire.is-flowing{stroke:var(--teal);stroke-width:3;stroke-dasharray:.07 .93;stroke-dashoffset:1;animation:sx-svg-flow .6s cubic-bezier(.35,.02,.2,1) 1}
 .sx-svg-wire.is-flowing[data-level="0"]{stroke:var(--line);stroke-width:2.5;opacity:.58}
 @keyframes sx-svg-flow{to{stroke-dashoffset:-.04}}
-@keyframes sx-gate-settle{from{filter:drop-shadow(0 0 1px rgb(39 104 90 / .12))}to{filter:drop-shadow(0 0 6px rgb(39 104 90 / .34))}}
+@keyframes sx-gate-settle{from{filter:drop-shadow(0 0 1px rgb(82 82 82 / .12))}to{filter:drop-shadow(0 0 6px rgb(82 82 82 / .34))}}
 .sx-svg-node,.sx-svg-gate,.sx-svg-logicbox{cursor:help;outline:none}
 .sx-svg-node rect,.sx-svg-logic-shape{fill:var(--paper);stroke:var(--line);stroke-width:1.5;transition:fill .18s ease,stroke .18s ease,filter .18s ease}
 .sx-svg-node[data-level="1"] rect,.sx-svg-logicbox[data-level="1"] .sx-svg-logic-shape{fill:var(--sx-highlight);stroke:var(--teal)}
-.sx-svg-part:hover rect,.sx-svg-part:focus rect,.sx-svg-part:hover .sx-svg-gate-shape,.sx-svg-part:focus .sx-svg-gate-shape,.sx-svg-part:hover .sx-svg-logic-shape,.sx-svg-part:focus .sx-svg-logic-shape{stroke:var(--teal);filter:drop-shadow(0 2px 4px rgb(39 104 90 / .2))}
+.sx-svg-part:hover rect,.sx-svg-part:focus rect,.sx-svg-part:hover .sx-svg-gate-shape,.sx-svg-part:focus .sx-svg-gate-shape,.sx-svg-part:hover .sx-svg-logic-shape,.sx-svg-part:focus .sx-svg-logic-shape{stroke:var(--teal);filter:drop-shadow(0 2px 4px rgb(82 82 82 / .2))}
 .sx-svg-label{fill:var(--muted);font-size:12px;letter-spacing:.6px}
 .sx-svg-value{fill:var(--ink);font-size:16px;font-weight:700}
 .sx-svg-gate-shape{fill:var(--paper);stroke:var(--teal);stroke-width:2}
@@ -82,10 +82,10 @@
 /* Small silicon-chip cursor. */
 .sx-creature-cursor{position:fixed;z-index:1002;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(-80px,-80px,0) translate(-14px,-14px);will-change:transform,opacity}
 .sx-creature-cursor svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px rgb(0 0 0 / .3));transition:transform .12s ease}
-.sx-chip-pins{fill:none;stroke:#79d9bc;stroke-width:2;stroke-linecap:round}
-.sx-chip-body{fill:#142f38;stroke:#bcf46b;stroke-width:2}
+.sx-chip-pins{fill:none;stroke:#bfbfbf;stroke-width:2;stroke-linecap:round}
+.sx-chip-body{fill:#142f38;stroke:#d7d7d7;stroke-width:2}
 .sx-chip-face{fill:none;stroke:#f3f5f4;stroke-width:1.5;stroke-linecap:round}
-.sx-chip-eyes{fill:none;stroke:#bcf46b;stroke-width:2.4;stroke-linecap:round}
+.sx-chip-eyes{fill:none;stroke:#d7d7d7;stroke-width:2.4;stroke-linecap:round}
 #silicon-explorer.sx-creature-active,#silicon-explorer.sx-creature-active *{cursor:none!important}
 .sx-creature-cursor.is-visible{opacity:1;visibility:visible}
 .sx-creature-cursor.is-clicking svg{transform:scale(.92) rotate(-4deg)}
@@ -111,8 +111,8 @@ html[data-theme="dark"] #silicon-explorer .sx-node {
 html[data-theme="dark"] #silicon-explorer .sx-node.is-active,
 html[data-theme="dark"] #silicon-explorer .sx-node:hover {
   background: #19313a;
-  color: #bcf46b;
-  border-color: #7bd5bf;
+  color: #d7d7d7;
+  border-color: #bebebe;
 }
 
 html[data-theme="dark"] #silicon-explorer .sx-trace-button {
@@ -124,12 +124,12 @@ html[data-theme="dark"] #silicon-explorer .sx-trace-button {
 html[data-theme="dark"] #silicon-explorer .sx-trace-button:hover,
 html[data-theme="dark"] #silicon-explorer .sx-trace-button:focus-visible {
   background: #244550;
-  color: #bcf46b;
-  border-color: #7bd5bf;
+  color: #d7d7d7;
+  border-color: #bebebe;
 }
 
 html[data-theme="dark"] #silicon-explorer .sx-info a {
-  color: #7bd5bf;
+  color: #bebebe;
 }
 
 /* Scale evidence without changing its original width-to-height ratio. */
@@ -159,12 +159,12 @@ html[data-theme="dark"] #silicon-explorer .sx-control:hover,
 html[data-theme="dark"] #silicon-explorer .sx-control:focus-visible,
 html[data-theme="dark"] #silicon-explorer .sx-control:active {
   background: #19313a;
-  color: #bcf46b;
-  border-color: #7bd5bf;
+  color: #d7d7d7;
+  border-color: #bebebe;
 }
 
 html[data-theme="dark"] #silicon-explorer .sx-control span {
-  color: #7bd5bf;
+  color: #bebebe;
 }
 
 @media (max-width: 760px) {
