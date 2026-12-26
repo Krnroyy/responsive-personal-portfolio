@@ -127,7 +127,7 @@ html[data-theme]{--dk-trail-alpha:.94}
 #contact .vf-contact-route{padding:18px clamp(16px,2vw,26px);min-height:0}
 #contact .vf-contact-route>div{min-width:0;overflow-wrap:anywhere}
 #contact .vf-route-arrow{flex-shrink:0}
-#projects .orbit-deck.single-match{display:none}
+
 .orbit-deck :is(.orbit-card-meta,.orbit-card-number,.orbit-card-action,.orbit-card-description,.orbit-collection){font-size:12px;letter-spacing:0}
 .orbit-card:not(.is-current) .orbit-card-action{opacity:1}
 .orbit-deck .orbit-card-description{line-height:1.45}
@@ -175,4 +175,103 @@ html[data-theme]{--dk-trail-alpha:.94}
     scale:1.05;
   }
   .site-header .wordmark:is(:hover,:focus-visible) .ed-wordmark-note {translate:2px 0}
+}
+
+
+/* Keep touch controls comfortable and the menu usable in landscape. */
+@media (max-width:760px) {
+  html body .site-header .wordmark {
+    min-width:44px;
+    min-height:44px;
+  }
+  html body .site-header :is(.theme-toggle,.menu-toggle) {
+    min-height:44px;
+  }
+  html body .orbit-deck .orbit-view-toggle {
+    min-height:44px;
+  }
+  #explorer button {
+    min-width:44px;
+    min-height:44px;
+  }
+  .js .site-header nav.nav-open {
+    max-height:calc(100vh - 108px);
+    max-height:calc(100dvh - 108px);
+    overflow-y:auto;
+    overscroll-behavior-y:contain;
+  }
+  .js .site-header nav.nav-open a {
+    flex-shrink:0;
+  }
+}
+
+/* A keyboard user can enter and pan the zoomed layout with arrow keys. */
+#window:focus-visible {
+  outline:3px solid var(--outline);
+  outline-offset:4px;
+}
+
+/* Keep the ALU clock-history table scrollable inside its own panel on small screens. */
+.alu-bottom > div {
+  min-width:0;
+}
+.alu-history-window {
+  min-width:0;
+  max-width:100%;
+}
+@media (max-width:900px) {
+  .alu-bottom {
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+
+/* Direct, accessible navigation alongside the existing 3D card collection. */
+.orbit-direct{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:10px 0 12px}
+.orbit-direct label{display:grid;gap:5px;flex:1 1 240px;min-width:0;max-width:460px;color:var(--muted);font:12px/1.5 var(--mono)}
+.orbit-direct select{width:100%;min-width:0;min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--outline);border-radius:12px;padding:9px 12px;font:14px/1.4 var(--sans)}
+.orbit-direct .orbit-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 15px;font:12px/1.4 var(--mono)}
+.orbit-open .ui-icon{width:16px;height:16px}
+#projects .orbit-deck.single-match .orbit-navigation{display:none}
+#projects .orbit-deck.single-match .orbit-viewport{height:350px}
+@media(max-width:760px){
+ .orbit-direct{gap:8px}
+ .orbit-direct label{flex-basis:100%;max-width:none}
+ .orbit-direct .orbit-open{width:100%}
+ #projects .orbit-deck.single-match .orbit-viewport{height:325px}
+}
+.orbit-deck.is-list-mode .orbit-direct{margin-bottom:18px}
+/* Fit the entire signal diagram first. Visitors can enlarge for pin-level detail. */
+#silicon-explorer .sx-diagram-tools:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 10px}
+#silicon-explorer .sx-diagram-tools button{min-height:44px;padding:9px 14px;font:12px/1.5 var(--mono)}
+#silicon-explorer .sx-diagram-tools span{font:12px/1.5 var(--mono);color:var(--muted)}
+#silicon-explorer .demo-svg-window:not(.is-enlarged) :is(.sx-adder-svg,.sx-axi-svg){min-width:0;max-width:100%;width:100%;height:auto}
+#silicon-explorer .demo-svg-window.is-enlarged :is(.sx-adder-svg,.sx-axi-svg){min-width:920px;max-width:none;width:920px}
+#silicon-explorer .demo-svg-window:not(.is-enlarged)+.demo-diagram-scroll-hint{display:none}
+#silicon-explorer .demo-svg-window.is-enlarged+.demo-diagram-scroll-hint{display:block;font:12px/1.5 var(--mono);color:var(--muted)}
+#full-adder-demo,#timer-lab{scroll-margin-top:120px}
+
+/* Hardware diagrams: preserve the steel/coral palette while giving every
+   wire and block a readable outline in both themes. Active signals stand out. */
+#silicon-explorer .sx-svg-wire {
+  stroke:var(--steel);
+  stroke-width:2.2;
+}
+#silicon-explorer .sx-svg-wire[data-level="1"] {
+  stroke:var(--warm);
+  stroke-width:3;
+}
+#silicon-explorer .sx-svg-wire.is-flowing[data-level="0"] {
+  stroke:var(--steel);
+  opacity:1;
+}
+#silicon-explorer :is(.sx-svg-node rect,.sx-svg-logic-shape,.sx-svg-gate-shape,.sx-svg-bubble) {
+  stroke:var(--steel);
+}
+#silicon-explorer :is(.sx-svg-node[data-level="1"] rect,.sx-svg-logicbox[data-level="1"] .sx-svg-logic-shape,.sx-svg-gate[data-level="1"] .sx-svg-gate-shape) {
+  stroke:var(--warm);
+}
+#silicon-explorer .sx-svg-part:focus-visible :is(rect,.sx-svg-gate-shape,.sx-svg-logic-shape),
+#silicon-explorer .sx-svg-part:hover :is(rect,.sx-svg-gate-shape,.sx-svg-logic-shape) {
+  stroke:var(--warm);
+  stroke-width:2.8;
 }

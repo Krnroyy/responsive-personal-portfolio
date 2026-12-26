@@ -389,13 +389,37 @@
     });
   }
 
+  const diagramWindow = $(".demo-svg-window"), diagramTools = $(".sx-diagram-tools");
+  const zoomButton = $("[data-sx-zoom]"), zoomHint = $("[data-sx-zoom-hint]");
+  function setDiagramZoom(zoomed) {
+    diagramWindow.classList.toggle("is-enlarged", zoomed);
+    zoomButton.setAttribute("aria-pressed", String(zoomed));
+    zoomButton.textContent = zoomed ? "Fit diagram" : "Enlarge diagram";
+    zoomHint.textContent = zoomed ? "Scroll sideways to inspect the circuit" : "Full diagram · fit to panel";
+    diagramWindow.scrollLeft = 0;
+  }
+  zoomButton.addEventListener("click", () => setDiagramZoom(zoomButton.getAttribute("aria-pressed") !== "true"));
   stageButtons.forEach((button) => button.addEventListener("click", () => {
     clearTimeline();
     isSettling = false;
     stage = button.dataset.sxStage;
+    diagramTools.hidden = stage === "inverter";
+    setDiagramZoom(false);
     settleCircuit();
     render();
   }));
+
+  function openFullAdder(hash) {
+    if (hash === "#full-adder-demo") {
+      stageButtons.find(button => button.dataset.sxStage === "adder")?.click();
+      requestAnimationFrame(() => document.getElementById("full-adder-demo")?.scrollIntoView({block:"start",behavior:"instant"}));
+    }
+  }
+  document.addEventListener("click", event => {
+    if (event.target.closest('a[href="#full-adder-demo"]')) openFullAdder("#full-adder-demo");
+  });
+  addEventListener("hashchange", () => openFullAdder(location.hash));
+  openFullAdder(location.hash);
 
   root.querySelectorAll("[data-sx-bit]").forEach((button) => button.addEventListener("click", () => {
     const run = clearTimeline();

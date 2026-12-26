@@ -8,6 +8,12 @@
   <meta property="og:description" content="Explore a 45 nm ASIC layout, RISC-V processor, verification results and interactive hardware labs.">
   <meta property="og:url" content="https://krnroyy.github.io/responsive-personal-portfolio/">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://krnroyy.github.io/responsive-personal-portfolio/01_final_layout.png">
+  <meta property="og:image:width" content="1919">
+  <meta property="og:image:height" content="1079">
+  <meta property="og:image:alt" content="Karan Kumar's routed 45 nm pipelined ALU in Cadence Innovus">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://krnroyy.github.io/responsive-personal-portfolio/">
   <meta name="theme-color" content="#101217">
   <link rel="icon" type="image/svg+xml" href="chip.svg">
   <title>Karan Kumar | RTL, Verification, FPGA &amp; ASIC Physical Design</title>
@@ -17,11 +23,11 @@
   <script src="navigation.js?v=1" defer></script>
   <script src="script.js?v=11" defer></script>
   <script src="crypto-demo.js" defer></script>
-  <link rel="stylesheet" href="silicon-explorer.css?v=svg-signal-12">
+  <link rel="stylesheet" href="silicon-explorer.css?v=svg-signal-13">
   <link rel="stylesheet" href="portfolio-guide.css?v=1">
   <script src="portfolio-guide.js?v=2" defer></script>
   <link rel="stylesheet" href="resume-link.css?v=1">
-<link rel="stylesheet" href="studio.css?v=1"><script src="assets/vendor/motion.js" defer></script><script src="studio.js?v=1" defer></script><link rel="stylesheet" href="visibility.css?v=1"><script src="visibility.js?v=glass-brand-2" defer></script><link rel="stylesheet" href="depth.css?v=1"><script src="depth.js?v=glass-contained-2" defer></script><link rel="stylesheet" href="bench.css?v=complete-fix-1"><script src="bench.js?v=1" defer></script><link rel="stylesheet" href="alu-demo.css?v=1"><script src="alu-model.js?v=valid-bubble-2" defer></script><script src="alu-demo.js?v=valid-bubble-2" defer></script><link rel="stylesheet" href="rv32i-showcase.css?v=1"><link rel="stylesheet" href="processor-demo.css?v=1"><script src="processor-model.js?v=1" defer></script><script src="processor-demo.js?v=1" defer></script><link rel="stylesheet" href="edge-repair.css?v=solid-3"><script src="signal-sequence.js?v=1" defer></script><script src="edge-repair.js?v=glass-2" defer></script><link rel="stylesheet" href="liquid-glass.css?v=crisp-surfaces-1"><script src="liquid-glass.js?v=preview-1" defer></script><link rel="stylesheet" href="ui-icons.css?v=1"><script src="ui-icons.js?v=1" defer></script><link rel="stylesheet" href="orbit-display.css?v=crisp-surfaces-1"><script src="orbit-display.js?v=9" defer></script><link rel="stylesheet" href="refine.css?v=10"><script defer src="refine.js"></script></head>
+<link rel="stylesheet" href="studio.css?v=1"><script src="assets/vendor/motion.js" defer></script><script src="studio.js?v=1" defer></script><link rel="stylesheet" href="visibility.css?v=1"><script src="visibility.js?v=glass-brand-2" defer></script><link rel="stylesheet" href="depth.css?v=1"><script src="depth.js?v=glass-contained-2" defer></script><link rel="stylesheet" href="bench.css?v=complete-fix-1"><script src="bench.js?v=1" defer></script><link rel="stylesheet" href="alu-demo.css?v=1"><script src="alu-model.js?v=valid-bubble-2" defer></script><script src="alu-demo.js?v=valid-bubble-2" defer></script><link rel="stylesheet" href="rv32i-showcase.css?v=1"><link rel="stylesheet" href="processor-demo.css?v=1"><script src="processor-model.js?v=1" defer></script><script src="processor-demo.js?v=1" defer></script><link rel="stylesheet" href="edge-repair.css?v=solid-3"><script src="signal-sequence.js?v=1" defer></script><script src="edge-repair.js?v=glass-2" defer></script><link rel="stylesheet" href="liquid-glass.css?v=crisp-surfaces-1"><script src="liquid-glass.js?v=preview-1" defer></script><link rel="stylesheet" href="ui-icons.css?v=1"><script src="ui-icons.js?v=1" defer></script><link rel="stylesheet" href="orbit-display.css?v=crisp-surfaces-1"><script src="orbit-display.js?v=10" defer></script><link rel="stylesheet" href="refine.css?v=13"><script defer src="refine.js"></script></head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -120,12 +126,12 @@
           <ul class="facts"><li>180 nm generic process</li><li>1.8 V nominal supply</li><li>Schematic-level simulation</li></ul>
           <div class="engineering-results"><h4>Engineering results</h4><dl><div><dt>8/8 input states</dt><dd>Sum and carry matched the truth table.</dd></div><div><dt>0–80 ns</dt><dd>Spectre transient simulation at schematic level</dd></div></dl></div>
           <details class="ed-evidence-details"><summary>Test scope &amp; verification notes <span aria-hidden="true">+</span></summary><p class="scope">Scope: schematic simulation and characterization. Physical layout, DRC, and LVS are outside this project.</p>
-          </details><div class="project-links"><a href="case.html?project=cmos">Full case study →</a><a href="https://github.com/Krnroyy/cadence-cmos-full-adder">Repository &amp; results <svg class="ui-icon ui-icon-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"></path></svg></a></div>
+          </details><div class="project-links"><a href="case.html?project=cmos">Full case study →</a><a href="#full-adder-demo">Try the full-adder model ↓</a><a href="https://github.com/Krnroyy/cadence-cmos-full-adder">Repository &amp; results <svg class="ui-icon ui-icon-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"></path></svg></a></div>
         </div><figure class="project-evidence dk-depth-card" data-depth=""><a class="evidence-image" data-lightbox href="assets/full-adder-schematic.png" target="_blank" rel="noopener" aria-label="Enlarge circuit design evidence"><img src="assets/full-adder-schematic.png" alt="Cadence Virtuoso screenshot of the hierarchical CMOS full-adder schematic." width="961" height="1038" loading="lazy" decoding="async"><span class="ui-evidence-icon" aria-hidden="true"><svg class="ui-icon ui-icon-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></a><figcaption><span>Circuit design evidence</span>Hierarchical full-adder schematic in Virtuoso. Schematic-level work; no layout, DRC, or LVS result is implied. <a href="https://github.com/Krnroyy/cadence-cmos-full-adder">Read the source evidence <svg class="ui-icon ui-icon-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"></path></svg></a></figcaption></figure>
           </div>
       </article>
     </section>
-    <section id="explorer" class="wrap section"><small>02 / PHYSICAL DESIGN · CADENCE INNOVUS</small><h2>Inside my 45 nm ALU</h2><p>Inspect the same design at seven stages in Cadence Innovus. Select a view, then zoom in to examine the wiring.</p><div id="steps" class="line"></div><div id="window"><img id="layout" loading="lazy" decoding="async" alt=""></div><div class="line"><button id="smaller" aria-label="Zoom out">−</button><output id="scale"></output><button id="larger" aria-label="Zoom in">+</button><button id="fit">Fit</button><a id="full" target="_blank">Original image ↗</a></div><p id="caption" aria-live="polite"></p><a class="link" href="case.html?project=alu">Read timing and verification results →</a></section>
+    <section id="explorer" class="wrap section"><small>02 / PHYSICAL DESIGN · CADENCE INNOVUS</small><h2>Inside my 45 nm ALU</h2><p>Inspect the same design at seven stages in Cadence Innovus. Select a view, then zoom in to examine the wiring.</p><div id="steps" class="line"></div><div id="window" role="region" tabindex="0" aria-label="ASIC layout image. Use the arrow keys or touch scrolling to pan after zooming."><img id="layout" loading="lazy" decoding="async" alt=""></div><div class="line"><button id="smaller" aria-label="Zoom out">−</button><output id="scale" aria-live="polite"></output><button id="larger" aria-label="Zoom in">+</button><button id="fit">Fit</button><a id="full" target="_blank">Original image ↗</a></div><p id="caption" aria-live="polite"></p><a class="link" href="case.html?project=alu">Read timing and verification results →</a></section>
 <section class="demo-bench" id="labs" aria-labelledby="pg-labs-title">
  <div class="demo-index wrap"><div class="pg-section-line"><div><p class="eyebrow">03 / INTERACTIVE DEMOS</p><h2 id="pg-labs-title">Hardware lab</h2></div><p>Choose a demo to try it.</p></div>
  <div class="demo-filter" role="group" aria-label="Choose an interactive demo" hidden><button type="button" data-demo-filter="all" aria-pressed="false">All demos</button><button type="button" data-demo-filter="signal" aria-pressed="true">Logic &amp; signal flow</button><button type="button" data-demo-filter="processor" aria-pressed="false">RV32I pipeline</button><button type="button" data-demo-filter="alu" aria-pressed="false">Pipelined ALU</button><button type="button" data-demo-filter="handshake" aria-pressed="false">FIFO handshake</button><button type="button" data-demo-filter="timer" aria-pressed="false">AXI timer</button><button type="button" data-demo-filter="crypto" aria-pressed="false">Image security</button></div><p class="pg-model-note">The logic, processor, ALU, handshake and timer labs are illustrations. The image lab uses browser cryptography. Project repositories contain the hardware designs and test evidence.</p>
@@ -141,7 +147,7 @@
       <div class="sx-shell">
         <div class="sx-tabs" role="group" aria-label="Choose a hardware stage">
           <button type="button" data-sx-stage="inverter" aria-pressed="true">01  CMOS inverter</button>
-          <button type="button" data-sx-stage="adder" aria-pressed="false">02  Full adder</button>
+          <button type="button" id="full-adder-demo" data-sx-stage="adder" aria-pressed="false">02  Full adder</button>
           <button type="button" data-sx-stage="axi" aria-pressed="false">03  AXI timer</button>
         </div>
 
@@ -171,9 +177,8 @@
             </div>
 
             <div class="sx-schematic" data-sx-schematic aria-label="Interactive logic diagrams">
-              <div class="demo-svg-window" tabindex="0" role="group" aria-label="Signal diagram; scroll horizontally on a narrow screen"><svg class="sx-diagram-svg" data-sx-svg="inverter" viewbox="0 0 720 190" role="group" aria-label="CMOS inverter logic model">
-                <link rel="icon" type="image/svg+xml" href="chip.svg">
-  <title>CMOS inverter: input A passes through a NOT function to output Y</title>
+              <div class="sx-diagram-tools" hidden><button type="button" data-sx-zoom aria-pressed="false">Enlarge diagram</button><span data-sx-zoom-hint>Full diagram · fit to panel</span></div><div class="demo-svg-window" tabindex="0" role="group" aria-label="Signal diagram. Use Enlarge diagram to inspect labels."><svg class="sx-diagram-svg" data-sx-svg="inverter" viewbox="0 0 720 190" role="group" aria-label="CMOS inverter logic model">
+                <title>CMOS inverter: input A passes through a NOT function to output Y</title>
                 <desc>A simplified logic-level diagram. It explains inversion and is not a transistor-level simulation.</desc>
                 <defs><marker id="sx-inverter-arrow" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="5" markerheight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="var(--teal)"></path></marker></defs>
                 <path class="sx-svg-wire" data-sx-svg-wire="a" d="M165 95H285" marker-end="url(#sx-inverter-arrow)"></path>
@@ -196,8 +201,7 @@
               </svg>
 
               <svg class="sx-diagram-svg sx-adder-svg" data-sx-svg="adder" viewbox="0 0 940 390" role="group" aria-label="One-bit full adder built from XOR, AND, and OR gates" hidden>
-                <link rel="icon" type="image/svg+xml" href="chip.svg">
-  <title>Full-adder gate network: two XOR gates calculate Sum and two AND gates plus an OR gate calculate Carry</title>
+                <title>Full-adder gate network: two XOR gates calculate Sum and two AND gates plus an OR gate calculate Carry</title>
                 <desc>A and B feed XOR1 and AND1. XOR1 produces P, which combines with Cin in XOR2 for Sum and AND2 for the carry term T. OR combines G=A AND B and T for Carry.</desc>
                 <defs><marker id="sx-adder-arrow" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="5" markerheight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="var(--teal)"></path></marker></defs>
                 <path class="sx-svg-wire" data-sx-svg-wire="a-p" d="M125 76H214V97" marker-end="url(#sx-adder-arrow)"></path><path class="sx-svg-wire" data-sx-svg-wire="a-g" d="M150 76V50H195V201H214" marker-end="url(#sx-adder-arrow)"></path>
@@ -220,8 +224,7 @@
               </svg>
 
               <svg class="sx-diagram-svg sx-axi-svg" data-sx-svg="axi" viewbox="0 60 920 380" role="group" aria-label="AXI4-Lite timer register write and UVM observation path" hidden>
-                <link rel="icon" type="image/svg+xml" href="chip.svg">
-  <title>AXI4-Lite timer: independent write channels program RELOAD; a separate START command runs the timer</title>
+                <title>AXI4-Lite timer: independent write channels program RELOAD; a separate START command runs the timer</title>
                 <desc>A driver sends AWADDR and WDATA with byte strobes independently to the AXI4-Lite slave. Once both handshakes complete, RELOAD updates. The timer core receives the RELOAD value and a separate CONTROL.START pulse. The B response returns to the driver, and the UVM monitor publishes the completed transaction to the scoreboard.</desc>
                 <defs><marker id="sx-axi-arrow" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="5" markerheight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="var(--teal)"></path></marker></defs>
                 <path class="sx-svg-wire" data-sx-svg-wire="aw" d="M175 115H300" marker-end="url(#sx-axi-arrow)"></path><path class="sx-svg-wire" data-sx-svg-wire="w" d="M175 155H300" marker-end="url(#sx-axi-arrow)"></path>
@@ -396,6 +399,6 @@
   <footer class="wrap footer"><span>Karan Kumar <span aria-hidden="true">/</span> Engineering portfolio</span><div class="footer-links"><a href="https://www.linkedin.com/in/krnroyy/">LinkedIn <svg class="ui-icon ui-icon-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="https://github.com/Krnroyy">GitHub <svg class="ui-icon ui-icon-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"></path></svg></a></div></footer>
 <button id="back-top" class="back-top" type="button" aria-label="Back to top" hidden><svg class="ui-icon ui-icon-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
 <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-dialog-title"><div class="image-dialog-toolbar"><span id="image-dialog-title">Project evidence</span><button id="image-close" type="button" aria-label="Close image viewer">Close <svg class="ui-icon ui-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M6 18 18 6"></path></svg></button></div><img id="image-dialog-image" alt=""><p id="image-dialog-caption"></p><div class="image-dialog-actions"><button id="image-prev" type="button" aria-label="Previous image"><svg class="ui-icon ui-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"></path></svg> Previous</button><span id="image-position"></span><button id="image-next" type="button" aria-label="Next image">Next <svg class="ui-icon ui-icon-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"></path></svg></button></div></dialog>
-  <script src="silicon-explorer.js?v=logic-fix-1" defer></script>
+  <script src="silicon-explorer.js?v=logic-fix-2" defer></script>
 <div role="status" id="feedback"></div></body>
 </html>
